@@ -1,0 +1,166 @@
+@import "tailwindcss";
+
+/*
+  Palette — grounded in Bhutanese dzong architecture:
+  whitewashed stone walls, monastic maroon robes, saffron trim.
+
+  60% — ivory (base surfaces)
+  30% — maroon (dark sections, headers, emphasis)
+  10% — saffron (accents, CTAs, signature linework)
+*/
+:root {
+  --ivory: #f4ecda;
+  --ivory-soft: #ede2c8;
+  --ink: #241b15;
+  --ink-soft: #4a3d33;
+
+  --maroon-900: #430d16;
+  --maroon-800: #5c121d;
+  --maroon-700: #7a1d2e;
+  --maroon-600: #8f2536;
+
+  --saffron-600: #c98a2b;
+  --saffron-500: #d9a441;
+  --saffron-400: #e6bb5f;
+  --saffron-100: #f6e6c4;
+
+  --indigo-900: #1c2b3a;
+
+  --font-display: var(--font-fraunces);
+  --font-body: var(--font-work-sans);
+  --font-mono: var(--font-jetbrains-mono);
+}
+
+@theme inline {
+  --color-ivory: var(--ivory);
+  --color-ivory-soft: var(--ivory-soft);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+
+  --color-maroon-900: var(--maroon-900);
+  --color-maroon-800: var(--maroon-800);
+  --color-maroon-700: var(--maroon-700);
+  --color-maroon-600: var(--maroon-600);
+
+  --color-saffron-600: var(--saffron-600);
+  --color-saffron-500: var(--saffron-500);
+  --color-saffron-400: var(--saffron-400);
+  --color-saffron-100: var(--saffron-100);
+
+  --color-indigo-900: var(--indigo-900);
+
+  --font-display: var(--font-display);
+  --font-sans: var(--font-body);
+  --font-mono: var(--font-mono);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--ivory);
+  color: var(--ink);
+  font-family: var(--font-body);
+}
+
+::selection {
+  background: var(--saffron-400);
+  color: var(--maroon-900);
+}
+
+/* Visible keyboard focus everywhere — never suppressed. */
+:focus-visible {
+  outline: 2px solid var(--saffron-500);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+/* Scroll-reveal: JS adds .is-visible when the element enters the viewport. */
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Cloud-motif drift used behind the hero and dark sections. */
+@keyframes drift {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-33.333%);
+  }
+}
+.animate-drift {
+  animation: drift 60s linear infinite;
+}
+
+@keyframes drift-slow {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-33.333%);
+  }
+}
+.animate-drift-slow {
+  animation: drift-slow 100s linear infinite;
+}
+
+@keyframes float-y {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+.animate-float {
+  animation: float-y 5s ease-in-out infinite;
+}
+
+@keyframes pulse-ring {
+  0% {
+    transform: scale(1);
+    opacity: 0.55;
+  }
+  100% {
+    transform: scale(1.9);
+    opacity: 0;
+  }
+}
+.animate-pulse-ring {
+  animation: pulse-ring 2.2s cubic-bezier(0.2, 0.6, 0.4, 1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-drift,
+  .animate-drift-slow,
+  .animate-float,
+  .animate-pulse-ring {
+    animation: none !important;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
